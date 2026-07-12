@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events — Seaside, Florida</title>
+  <meta name="description" content="What's happening in Seaside, Florida this week — farmers markets, live music, family events, and more along 30A." />
+
+  <!-- Google Fonts: Cormorant Garamond (display) + Jost (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Events — Seaside, Florida" />
+  <meta property="og:description" content="This week in Seaside — farmers markets, live music, family events, and more along 30A." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1C1814" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* ── EVENTS PAGE — SUPPLEMENTAL STYLES ─────────────────────── */
+
+    /* Page hero — smaller than main hero, photo-backed */
+    .events-hero {
+      position: relative;
+      height: 54vh;
+      min-height: 380px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--color-ink);
+    }
+
+    .events-hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom,
+          rgba(20, 16, 12, 0.2) 0%,
+          rgba(20, 16, 12, 0.72) 100%),
+        url('images/beach-sunset.png') center 35% / cover no-repeat;
+    }
+
+    .events-hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding-inline: var(--gutter);
+      padding-bottom: 4.5rem;
+      max-width: 700px;
+    }
+
+    .events-hero-eyebrow {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 1rem;
+    }
+
+    .events-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--color-white);
+      margin-bottom: 0.9rem;
+    }
+
+    .events-hero-subtitle {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-coral-lt);
+    }
+
+    /* ── EVENTS LIST SECTION ──────────────────────────────────── */
+    .events-list {
+      background: var(--color-white);
+      padding-block: var(--space-xl);
+    }
+
+    /* Day group */
+    .events-day {
+      margin-bottom: var(--space-lg);
+    }
+
+    .events-day:last-child {
+      margin-bottom: 0;
+    }
+
+    .events-day-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--color-rule);
+    }
+
+    .events-day-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--color-ink);
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .events-day-date {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    /* Event cards grid */
+    .events-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .event-card {
+      background: var(--color-cream);
+      border-top: 3px solid var(--color-rule);
+      padding: 1.75rem 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.25s var(--ease), transform 0.3s var(--ease-slow), box-shadow 0.3s var(--ease);
+    }
+
+    .event-card:hover {
+      border-color: var(--color-coral);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(28, 24, 20, 0.08);
+    }
+
+    /* Category chip */
+    .event-category {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.25em 0.7em;
+      border-radius: 2px;
+      align-self: flex-start;
+    }
+
+    .event-category--market   { background: rgba(168, 197, 181, 0.35); color: var(--color-seafoam-dk); }
+    .event-category--music    { background: rgba(232, 146, 124, 0.2);  color: var(--color-coral-dk);   }
+    .event-category--food     { background: rgba(184, 212, 227, 0.35); color: var(--color-sky-dk);     }
+    .event-category--arts     { background: rgba(232, 146, 124, 0.2);  color: var(--color-coral-dk);   }
+    .event-category--outdoor  { background: rgba(168, 197, 181, 0.35); color: var(--color-seafoam-dk); }
+    .event-category--family   { background: rgba(184, 212, 227, 0.35); color: var(--color-sky-dk);     }
+    .event-category--festival { background: rgba(232, 146, 124, 0.3);  color: var(--color-coral-dk);   }
+    .event-category--other    { background: rgba(213, 204, 190, 0.5);  color: var(--color-muted);      }
+
+    .event-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--color-ink);
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.2rem;
+    }
+
+    .event-meta-item {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--color-muted);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 0.35em;
+    }
+
+    .event-meta-item svg {
+      width: 0.85em;
+      height: 0.85em;
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    .event-description {
+      font-size: 0.88rem;
+      color: var(--color-ink-lt);
+      line-height: 1.75;
+      flex: 1;
+    }
+
+    .event-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--color-rule);
+    }
+
+    .event-price {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-seafoam-dk);
+    }
+
+    .event-price--paid {
+      color: var(--color-coral-dk);
+    }
+
+    .event-link {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-coral);
+      text-decoration: none;
+      transition: color 0.2s var(--ease);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3em;
+    }
+
+    .event-link:hover {
+      color: var(--color-coral-dk);
+    }
+
+    .event-link svg {
+      width: 0.8em;
+      height: 0.8em;
+    }
+
+    .event-synthesized-note {
+      font-size: 0.65rem;
+      color: var(--color-muted);
+      font-style: italic;
+      opacity: 0.7;
+    }
+
+    /* ── SOURCE STRIP ─────────────────────────────────────────── */
+    .events-source-strip {
+      background: var(--color-cream);
+      border-top: 1px solid var(--color-rule);
+      padding-block: var(--space-md);
+    }
+
+    .events-source-strip .section-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .source-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1rem;
+    }
+
+    .source-links a {
+      font-size: 0.68rem;
+      color: var(--color-seafoam-dk);
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      transition: text-decoration-color 0.2s var(--ease), color 0.2s var(--ease);
+    }
+
+    .source-links a:hover {
+      color: var(--color-coral-dk);
+      text-decoration-color: currentColor;
+    }
+
+    /* Nav active state */
+    .nav-links .nav-active {
+      color: var(--color-coral-lt) !important;
+    }
+
+    .site-nav.scrolled .nav-links .nav-active {
+      color: var(--color-coral-dk) !important;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .events-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .events-day-header {
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ─────────────────────────────────────────── -->
+  <nav class="site-nav" aria-label="Site navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Seaside, Florida">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">Seaside</span>
+        <span class="logo-sub">Florida</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#essence">About</a></li>
+        <li><a href="index.html#gallery">Gallery</a></li>
+        <li><a href="index.html#quote">Legacy</a></li>
+        <li><a href="events.html" class="nav-active">Events</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── EVENTS HERO ─────────────────────────────────────────── -->
+  <header class="events-hero" role="banner">
+    <div class="events-hero-bg" aria-hidden="true"></div>
+    <div class="events-hero-content">
+      <span class="events-hero-eyebrow">Seaside, Florida · 30A</span>
+      <h1>This Week<br />in Seaside</h1>
+      <span class="events-hero-subtitle">July 12 – 19, 2026</span>
+    </div>
+  </header>
+
+  <!-- ── EVENTS LIST ─────────────────────────────────────────── -->
+  <section class="events-list" aria-label="Events this week">
+    <div class="section-inner">
+
+      <!-- ── SATURDAY, JULY 12 ─────────────────────────────── -->
+      <div class="events-day" id="july-12">
+        <div class="events-day-header">
+          <h2 class="events-day-name reveal">Saturday</h2>
+          <span class="events-day-date reveal reveal-delay-1">July 12</span>
+        </div>
+        <div class="events-cards">
+
+          <article class="event-card reveal">
+            <span class="event-category event-category--outdoor">Outdoor</span>
+            <h3 class="event-title">Morning Vinyasa Yoga</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                8:30 – 9:30 AM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">Daily open-air yoga class held at the Seaside Amphitheater every morning from March through October. Bring your own mat or towel. Class held weather-permitting.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-1">
+            <span class="event-category event-category--market">Market</span>
+            <h3 class="event-title">Seaside Farmers Market</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                9:00 AM – 1:00 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">The beloved Saturday farmers market at the heart of Seaside. Local vendors bring fresh produce, baked goods, handmade crafts, Florida honey, and artisan wares. A cornerstone of Seaside community life.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-2">
+            <span class="event-category event-category--food">Food</span>
+            <h3 class="event-title">Airstream Row Food Court</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                11:00 AM – 9:00 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Airstream Row, Seaside
+              </span>
+            </div>
+            <p class="event-description">Seaside's iconic cluster of vintage Airstream trailers open daily — tacos, burgers, fresh juices, ice cream, and more. A Seaside institution and the perfect midday stop after the morning market or beach.</p>
+            <div class="event-footer">
+              <span class="event-price event-price--paid">Paid</span>
+              <a href="https://www.seasidefl.com" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-3">
+            <span class="event-category event-category--family">Family</span>
+            <h3 class="event-title">Central Square Cinema</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                8:00 – 9:30 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">Free family movie under the stars at the Seaside Amphitheater. Bring a blanket, a beach chair, and settle in for a summer night screening. Weather-permitting.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ── SUNDAY, JULY 13 ───────────────────────────────── -->
+      <div class="events-day" id="july-13">
+        <div class="events-day-header">
+          <h2 class="events-day-name reveal">Sunday</h2>
+          <span class="events-day-date reveal reveal-delay-1">July 13</span>
+        </div>
+        <div class="events-cards">
+
+          <article class="event-card reveal">
+            <span class="event-category event-category--market">Market</span>
+            <h3 class="event-title">Rosemary Beach Farmers Market</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                9:00 AM – 1:00 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                North Barrett Square, Rosemary Beach
+              </span>
+            </div>
+            <p class="event-description">The Sunday market at Rosemary Beach's North Barrett Square, a short drive east on 30A. Local farmers, artisans, and craftspeople gather weekly for this beloved community tradition.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://vacation-30a.com/explore-30a/30a-events-calendar/" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-1">
+            <span class="event-category event-category--family">Family</span>
+            <h3 class="event-title">Children's Theater — The Great Seaside Treasure Hunt</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                6:00 – 7:00 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">Emerald Coast Theatre Company's interactive summer production — an adventure featuring beloved characters Bud, Peaches, Tex, and Dolly. Running through August 3. Perfect for little ones and the grown-ups who love them.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-2">
+            <span class="event-category event-category--music">Music</span>
+            <h3 class="event-title">DJ30A Summer Sessions</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                6:00 – 8:00 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">Live DJ sets at the Seaside Amphitheater with food trucks on site. DJ30A brings an eclectic mix of coastal beats to the open-air amphitheater every Sunday and Wednesday evening throughout summer.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ── TUESDAY, JULY 14 ──────────────────────────────── -->
+      <div class="events-day" id="july-14">
+        <div class="events-day-header">
+          <h2 class="events-day-name reveal">Tuesday</h2>
+          <span class="events-day-date reveal reveal-delay-1">July 14</span>
+        </div>
+        <div class="events-cards">
+
+          <article class="event-card reveal">
+            <span class="event-category event-category--market">Market</span>
+            <h3 class="event-title">Seaside Farmers Market (Summer Tuesday)</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                9:00 AM – 1:00 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">The Seaside Farmers Market runs twice weekly in summer — Saturdays year-round plus Tuesdays through July 30. Local farmers, bakers, and artisans bring the best of the Florida Panhandle.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-1">
+            <span class="event-category event-category--music">Music</span>
+            <h3 class="event-title">Huck &amp; Lilly Kids Music Performance</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                5:00 – 5:45 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">The beloved folk-pop duo Huck &amp; Lilly bring their signature family-friendly show every Tuesday and Thursday all summer. Audience participation encouraged. Bring the kids, bring a blanket.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ── WEDNESDAY, JULY 15 ────────────────────────────── -->
+      <div class="events-day" id="july-15">
+        <div class="events-day-header">
+          <h2 class="events-day-name reveal">Wednesday</h2>
+          <span class="events-day-date reveal reveal-delay-1">July 15</span>
+        </div>
+        <div class="events-cards">
+
+          <article class="event-card reveal">
+            <span class="event-category event-category--music">Music</span>
+            <h3 class="event-title">DJ30A Summer Sessions</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                6:00 – 8:00 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">Wednesday evening DJ set at the Seaside Amphitheater. Food trucks on site. DJ30A plays a laid-back coastal set as the summer sun goes down over Seaside.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ── THURSDAY, JULY 16 ─────────────────────────────── -->
+      <div class="events-day" id="july-16">
+        <div class="events-day-header">
+          <h2 class="events-day-name reveal">Thursday</h2>
+          <span class="events-day-date reveal reveal-delay-1">July 16</span>
+        </div>
+        <div class="events-cards">
+
+          <article class="event-card reveal">
+            <span class="event-category event-category--music">Music</span>
+            <h3 class="event-title">Huck &amp; Lilly Kids Music Performance</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                5:00 – 5:45 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">Huck &amp; Lilly return for their Thursday set — folk music for kids and the grown-ups who love them. Fun-filled characters and sing-alongs at the open-air amphitheater on the 30A coast.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-1">
+            <span class="event-category event-category--music">Music</span>
+            <h3 class="event-title">Panama City Beach Summer Concert Series</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                7:00 – 9:00 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Aaron Bessant Park, Panama City Beach
+              </span>
+            </div>
+            <p class="event-description">The Thursday night summer concert series at Aaron Bessant Park — one of the Gulf Coast's best free outdoor music events, a short drive west from Seaside. Live bands, warm air, and a full summer crowd.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://sellfl.net/blog/best-july-2026-events-in-panama-city-beach-and-30a" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ── FRIDAY, JULY 17 ───────────────────────────────── -->
+      <div class="events-day" id="july-17">
+        <div class="events-day-header">
+          <h2 class="events-day-name reveal">Friday</h2>
+          <span class="events-day-date reveal reveal-delay-1">July 17</span>
+        </div>
+        <div class="events-cards">
+
+          <article class="event-card reveal">
+            <span class="event-category event-category--family">Family</span>
+            <h3 class="event-title">Central Square Cinema</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                8:00 – 9:30 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">Friday night movie under the stars at the Seaside Amphitheater. Bring beach chairs and a blanket for the family. The amphitheater's open-air setting makes even a simple film an event.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- ── SATURDAY, JULY 18 ─────────────────────────────── -->
+      <div class="events-day" id="july-18">
+        <div class="events-day-header">
+          <h2 class="events-day-name reveal">Saturday</h2>
+          <span class="events-day-date reveal reveal-delay-1">July 18</span>
+        </div>
+        <div class="events-cards">
+
+          <article class="event-card reveal">
+            <span class="event-category event-category--outdoor">Outdoor</span>
+            <h3 class="event-title">Morning Vinyasa Yoga</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                8:30 – 9:30 AM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">Start your Saturday with open-air yoga at the Seaside Amphitheater. Bring your own mat or towel. Daily March through October, weather-permitting.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-1">
+            <span class="event-category event-category--market">Market</span>
+            <h3 class="event-title">Seaside Farmers Market</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                9:00 AM – 1:00 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Seaside Amphitheater
+              </span>
+            </div>
+            <p class="event-description">The weekly Saturday farmers market — Seaside's most beloved community gathering. Local producers, artisan bakers, craftspeople, and makers come together in the heart of town. Fresh Florida produce, handmade goods, and the unhurried pleasure of a summer morning.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="event-card reveal reveal-delay-2">
+            <span class="event-category event-category--music">Music</span>
+            <h3 class="event-title">Live Music at Bud &amp; Alley's Rooftop Bar</h3>
+            <div class="event-meta">
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                6:00 – 9:00 PM
+              </span>
+              <span class="event-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Bud &amp; Alley's Waterfront Restaurant
+              </span>
+            </div>
+            <p class="event-description">Seaside's landmark waterfront restaurant hosts live music on the rooftop bar most Saturday evenings through summer — sweeping Gulf views and the best sunset on 30A. Confirm the performer with the restaurant.</p>
+            <div class="event-footer">
+              <span class="event-price">Free</span>
+              <a href="https://www.budandalleys.com/events/" target="_blank" rel="noopener noreferrer" class="event-link">
+                Details
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── DATA SOURCES ─────────────────────────────────────────── -->
+  <div class="events-source-strip" role="complementary" aria-label="Event sources">
+    <div class="section-inner">
+      <span class="source-label">Sources</span>
+      <nav class="source-links" aria-label="Event source links">
+        <a href="https://www.seasidefl.com/events" target="_blank" rel="noopener noreferrer">seasidefl.com</a>
+        <a href="https://www.30a.com/events/" target="_blank" rel="noopener noreferrer">30a.com</a>
+        <a href="https://vacation-30a.com/explore-30a/30a-events-calendar/" target="_blank" rel="noopener noreferrer">vacation-30a.com</a>
+        <a href="https://www.budandalleys.com/events/" target="_blank" rel="noopener noreferrer">budandalleys.com</a>
+        <a href="https://sellfl.net/blog/best-july-2026-events-in-panama-city-beach-and-30a" target="_blank" rel="noopener noreferrer">sellfl.net</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-mark">S</span>
+        <div>
+          <span class="footer-name">Seaside</span>
+          <span class="footer-state">Florida</span>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="https://seasidefl.com" target="_blank" rel="noopener noreferrer">Official Site</a>
+        <span class="footer-divider" aria-hidden="true">·</span>
+        <a href="https://en.wikipedia.org/wiki/Seaside,_Florida" target="_blank" rel="noopener noreferrer">Wikipedia</a>
+        <span class="footer-divider" aria-hidden="true">·</span>
+        <a href="https://www.cnu.org/what-we-do/build-great-places/seaside" target="_blank" rel="noopener noreferrer">Congress for New Urbanism</a>
+      </nav>
+      <p class="footer-note">
+        Walton County, Florida · Latitude 30.328° N · Longitude 86.141° W
+      </p>
+    </div>
+  </footer>
+
+  <!-- ── NAV SCROLL BEHAVIOR ──────────────────────────────────── -->
+  <script>
+    (function() {
+      var nav = document.querySelector('.site-nav');
+      function onScroll() {
+        if (window.scrollY > 60) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
+  <!-- ── SCROLL REVEAL ─────────────────────────────────────────── -->
+  <script>
+    (function() {
+      var reveals = document.querySelectorAll('.reveal');
+      if (!reveals.length) return;
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+      reveals.forEach(function(el) { observer.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>
