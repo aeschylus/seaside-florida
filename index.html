@@ -11,6 +11,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
 
+  <!-- Open Graph -->
+  <meta property="og:title" content="Seaside, Florida — A Simple, Beautiful Life" />
+  <meta property="og:description" content="America's first New Urbanist town. Pastel cottages, white picket fences, and the emerald Gulf on Florida's 30A coast." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1C1814" />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -43,13 +49,17 @@
       <div class="hero-overlay"></div>
     </div>
     <div class="hero-content">
-      <p class="hero-eyebrow">Walton County · Florida Panhandle · 30A</p>
-      <h1 class="hero-title">
+      <p class="hero-eyebrow animate-up animate-delay-1">Walton County · Florida Panhandle · 30A · Est. 1981</p>
+      <h1 class="hero-title animate-up animate-delay-2">
         <span class="hero-title-line">Seaside,</span>
         <span class="hero-title-line hero-title-italic">Florida</span>
       </h1>
-      <p class="hero-tagline">A simple, beautiful life.</p>
-      <a href="#essence" class="hero-cta" aria-label="Discover Seaside">
+      <p class="hero-tagline animate-up animate-delay-3">A simple, beautiful life.</p>
+      <p class="hero-lede animate-up animate-delay-4">
+        Eighty acres. Emerald water. Pastel porches and the radical idea<br />
+        that the way we build our towns shapes the way we live our lives.
+      </p>
+      <a href="#essence" class="hero-cta animate-up animate-delay-5" aria-label="Discover Seaside">
         <span>Discover</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M12 5v14M5 12l7 7 7-7"/>
@@ -61,17 +71,29 @@
     </div>
   </header>
 
+  <!-- ── MANIFESTO STRIP ───────────────────────────────────── -->
+  <div class="manifesto-strip">
+    <div class="manifesto-strip-inner">
+      <p class="manifesto-text reveal">
+        "The success of Seaside is based on <em>love</em> — from a founder's connection
+        to the land, to the collective dream of creating beautiful places where people
+        can love and <strong>feel loved</strong>."
+      </p>
+      <p class="manifesto-attribution reveal reveal-delay-1">— Dhiru Thadani, Urban Architect</p>
+    </div>
+  </div>
+
   <!-- ── ESSENCE ────────────────────────────────────────────── -->
   <section class="essence" id="essence" aria-labelledby="essence-heading">
     <div class="section-inner">
       <div class="essence-header">
-        <span class="section-eyebrow">Founded 1981</span>
-        <h2 id="essence-heading" class="section-title">A Town Built on an Idea</h2>
+        <span class="section-eyebrow reveal">America's First New Urbanist Community · Founded 1981</span>
+        <h2 id="essence-heading" class="section-title reveal reveal-delay-1">A Town Built<br /><em>on an Idea</em></h2>
         <div class="title-rule" aria-hidden="true"></div>
       </div>
 
       <div class="essence-grid">
-        <div class="essence-col">
+        <div class="essence-col reveal">
           <h3 class="essence-col-title">The Vision</h3>
           <p>
             In 1978, Robert Davis inherited 80 acres of Florida Panhandle shoreline from his grandfather
@@ -87,7 +109,7 @@
           </p>
         </div>
 
-        <div class="essence-col">
+        <div class="essence-col reveal reveal-delay-1">
           <h3 class="essence-col-title">The Architecture</h3>
           <p>
             Seaside's celebrated urban code is not a straitjacket — it is a grammar. It sets the rules
@@ -103,7 +125,7 @@
           </p>
         </div>
 
-        <div class="essence-col">
+        <div class="essence-col reveal reveal-delay-2">
           <h3 class="essence-col-title">The Gulf</h3>
           <p>
             Beyond the last row of cottages, eight pavilions cut through the dunes and deliver you to
@@ -148,14 +170,14 @@
   <section class="gallery" id="gallery" aria-labelledby="gallery-heading">
     <div class="section-inner">
       <div class="gallery-header">
-        <span class="section-eyebrow">The Place Itself</span>
-        <h2 id="gallery-heading" class="section-title">Through Every Season</h2>
+        <span class="section-eyebrow reveal">The Place Itself</span>
+        <h2 id="gallery-heading" class="section-title reveal reveal-delay-1">Through Every Season</h2>
         <div class="title-rule" aria-hidden="true"></div>
       </div>
 
       <div class="gallery-grid">
 
-        <figure class="gallery-item gallery-item--wide">
+        <figure class="gallery-item gallery-item--wide reveal">
           <div class="gallery-media">
             <img
               src="images/hero.png"
@@ -172,7 +194,7 @@
           </figcaption>
         </figure>
 
-        <figure class="gallery-item">
+        <figure class="gallery-item reveal reveal-delay-1">
           <div class="gallery-media">
             <img
               src="images/town-center.png"
@@ -189,7 +211,7 @@
           </figcaption>
         </figure>
 
-        <figure class="gallery-item">
+        <figure class="gallery-item reveal reveal-delay-2">
           <div class="gallery-media">
             <img
               src="images/beach-sunset.png"
@@ -213,8 +235,8 @@
   <!-- ── PULL QUOTE ─────────────────────────────────────────── -->
   <section class="quote-section" id="quote" aria-labelledby="quote-heading">
     <div class="quote-inner">
-      <span class="section-eyebrow" id="quote-heading">The Legacy</span>
-      <blockquote class="pull-quote">
+      <span class="section-eyebrow reveal" id="quote-heading">The Legacy</span>
+      <blockquote class="pull-quote reveal reveal-delay-1">
         <p>
           "They did not build a set. They used Seaside as it was."
         </p>
@@ -222,7 +244,7 @@
           <cite>On the filming of <em>The Truman Show</em>, 1998</cite>
         </footer>
       </blockquote>
-      <div class="quote-body">
+      <div class="quote-body reveal reveal-delay-2">
         <p>
           When Peter Weir needed a place that felt like a perfect world — curated, walkable,
           luminously beautiful — he came to Seaside. The cameras rolled through the streets
@@ -245,12 +267,12 @@
   <section class="principles" aria-labelledby="principles-heading">
     <div class="section-inner">
       <div class="principles-header">
-        <span class="section-eyebrow">Design Philosophy</span>
-        <h2 id="principles-heading" class="section-title">What Seaside Proves</h2>
+        <span class="section-eyebrow reveal">Design Philosophy</span>
+        <h2 id="principles-heading" class="section-title reveal reveal-delay-1">What Seaside Proves</h2>
         <div class="title-rule" aria-hidden="true"></div>
       </div>
       <div class="principles-grid">
-        <div class="principle-card">
+        <div class="principle-card reveal">
           <div class="principle-number" aria-hidden="true">I</div>
           <h3 class="principle-title">The Porch</h3>
           <p class="principle-text">
@@ -258,7 +280,7 @@
             private life and public life, designed for the encounter between neighbors.
           </p>
         </div>
-        <div class="principle-card">
+        <div class="principle-card reveal reveal-delay-1">
           <div class="principle-number" aria-hidden="true">II</div>
           <h3 class="principle-title">The Walk</h3>
           <p class="principle-text">
@@ -266,7 +288,7 @@
             the market, the beach — Seaside is the proof that walkability is not a luxury.
           </p>
         </div>
-        <div class="principle-card">
+        <div class="principle-card reveal reveal-delay-2">
           <div class="principle-number" aria-hidden="true">III</div>
           <h3 class="principle-title">The Code</h3>
           <p class="principle-text">
@@ -274,7 +296,7 @@
             that invite architectural invention while guaranteeing human scale.
           </p>
         </div>
-        <div class="principle-card">
+        <div class="principle-card reveal reveal-delay-3">
           <div class="principle-number" aria-hidden="true">IV</div>
           <h3 class="principle-title">The Native</h3>
           <p class="principle-text">
@@ -289,8 +311,8 @@
   <!-- ── SIGNATURE LINE ─────────────────────────────────────── -->
   <section class="signature-section" aria-label="Seaside motto">
     <div class="signature-inner">
-      <div class="signature-ornament" aria-hidden="true">✦</div>
-      <p class="signature-line">
+      <div class="signature-ornament reveal" aria-hidden="true">✦</div>
+      <p class="signature-line reveal reveal-delay-1">
         A simple, beautiful life.
       </p>
       <p class="signature-sub">
@@ -336,6 +358,25 @@
       }
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+    })();
+  </script>
+
+  <!-- ── SCROLL REVEAL ─────────────────────────────────────────── -->
+  <script>
+    (function() {
+      var reveals = document.querySelectorAll('.reveal');
+      if (!reveals.length) return;
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+      reveals.forEach(function(el) { observer.observe(el); });
     })();
   </script>
 
